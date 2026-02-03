@@ -1,0 +1,25 @@
+<div class="users-list">
+  <h3>Users in Room ({{ users.length }})</h3>
+  
+  <div class="online-users">
+    <h4>Online ({{ onlineUsers.length }})</h4>
+    @for (user of onlineUsers; track user.id) {
+      <div class="user-item" [class.current-user]="user.id === currentUserId">
+        <img [src]="user.avatarUrl || '/assets/default-avatar.png'" [alt]="user.name" class="avatar">
+        <span class="user-name">{{ user.name }}</span>
+        <span class="status-indicator online"></span>
+      </div>
+    }
+  </div>
+
+  <div class="offline-users">
+    <h4>Offline ({{ offlineUsers.length }})</h4>
+    @for (user of offlineUsers; track user.id) {
+      <div class="user-item">
+        <img [src]="user.avatarUrl || '/assets/default-avatar.png'" [alt]="user.name" class="avatar">
+        <span class="user-name">{{ user.name }}</span>
+        <span class="status-indicator offline"></span>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="chat-room">
+  <header class="chat-header">
+    <h2>{{ roomName }}</h2>
+    <span class="room-id">Room ID: {{ roomId }}</span>
+  </header>
+
+  <div class="chat-container">
+    <app-chat-room-users 
+      [users]="users" 
+      [currentUserId]="currentUserId">
+    </app-chat-room-users>
+
+    <div class="chat-messages">
+      @for (message of messages; track message.id) {
+        <div class="message" [class.own-message]="message.userId === currentUserId">
+          <span class="message-author">{{ message.userId }}</span>
+          <span class="message-time">{{ message.timestamp | date:'short' }}</span>
+          <p class="message-content">{{ message.content }}</p>
+        </div>
+      }
+      
+      @if (messages.length === 0) {
+        <div class="no-messages">
+          <p>No messages yet. Start the conversation!</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input 
+      type="text" 
+      [(ngModel)]="newMessage" 
+      placeholder="Type a message..."
+      (keyup.enter)="sendMessage()">
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
